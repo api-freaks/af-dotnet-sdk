@@ -21,10 +21,10 @@ public record BulkEmailValidateResponseEmailResponseItemAddressSecurity : IJsonO
     public required bool IsProxy { get; set; }
 
     [JsonPropertyName("proxy_type")]
-    public required string ProxyType { get; set; }
+    public string? ProxyType { get; set; }
 
     [JsonPropertyName("proxy_provider")]
-    public required string ProxyProvider { get; set; }
+    public string? ProxyProvider { get; set; }
 
     [JsonPropertyName("is_anonymous")]
     public required bool IsAnonymous { get; set; }

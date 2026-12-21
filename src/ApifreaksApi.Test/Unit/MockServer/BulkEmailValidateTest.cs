@@ -221,9 +221,6 @@ public class BulkEmailValidateTest : BaseMockServerTest
                   "validSyntax": true,
                   "domain": {
                     "name": "name",
-                    "disposable": true,
-                    "spam": true,
-                    "free": true,
                     "validDomain": true
                   },
                   "account": {

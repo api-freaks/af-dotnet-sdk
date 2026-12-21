@@ -75,12 +75,12 @@ public class AsnWhoisLookupTest : BaseMockServerTest
                     "date_created": "2023-01-15",
                     "date_updated": "2023-01-15",
                     "source": "source",
-                    "description": "description",
-                    "country": "country",
-                    "status": [
-                      "status",
-                      "status"
+                    "description": [
+                      "description",
+                      "description"
                     ],
+                    "country": "country",
+                    "status": "status",
                     "member_of": [
                       "member_of",
                       "member_of"
@@ -139,12 +139,12 @@ public class AsnWhoisLookupTest : BaseMockServerTest
                     "date_created": "2023-01-15",
                     "date_updated": "2023-01-15",
                     "source": "source",
-                    "description": "description",
-                    "country": "country",
-                    "status": [
-                      "status",
-                      "status"
+                    "description": [
+                      "description",
+                      "description"
                     ],
+                    "country": "country",
+                    "status": "status",
                     "member_of": [
                       "member_of",
                       "member_of"
@@ -377,16 +377,9 @@ public class AsnWhoisLookupTest : BaseMockServerTest
                 "aut_nums": [
                   {
                     "aut_num": "aut_num",
-                    "as_handle": "as_handle",
-                    "as_name": "as_name",
                     "tech_contacts": [
                       "tech_contacts"
                     ],
-                    "abuse_contacts": [
-                      "abuse_contacts"
-                    ],
-                    "date_created": "2023-01-15",
-                    "date_updated": "2023-01-15",
                     "source": "source"
                   }
                 ],
@@ -410,20 +403,12 @@ public class AsnWhoisLookupTest : BaseMockServerTest
                 },
                 "technical_contacts": [
                   {
-                    "handle": "handle",
-                    "name": "name",
-                    "email": [
-                      "email"
-                    ]
+                    "handle": "handle"
                   }
                 ],
                 "abuse_contacts": [
                   {
-                    "handle": "handle",
-                    "name": "name",
-                    "email": [
-                      "email"
-                    ]
+                    "handle": "handle"
                   }
                 ],
                 "query_time": "query_time",

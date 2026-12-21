@@ -15,10 +15,10 @@ public record AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem : I
     public required string Handle { get; set; }
 
     [JsonPropertyName("name")]
-    public required string Name { get; set; }
+    public string? Name { get; set; }
 
     [JsonPropertyName("email")]
-    public IEnumerable<string> Email { get; set; } = new List<string>();
+    public IEnumerable<string>? Email { get; set; }
 
     [JsonPropertyName("phone")]
     public IEnumerable<string>? Phone { get; set; }

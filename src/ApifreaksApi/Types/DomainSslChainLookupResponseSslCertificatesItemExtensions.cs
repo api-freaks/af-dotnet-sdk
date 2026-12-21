@@ -12,13 +12,13 @@ public record DomainSslChainLookupResponseSslCertificatesItemExtensions : IJsonO
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("authorityKeyIdentifier")]
-    public required string AuthorityKeyIdentifier { get; set; }
+    public string? AuthorityKeyIdentifier { get; set; }
 
     [JsonPropertyName("subjectKeyIdentifier")]
-    public required string SubjectKeyIdentifier { get; set; }
+    public string? SubjectKeyIdentifier { get; set; }
 
     [JsonPropertyName("keyUsages")]
-    public IEnumerable<string> KeyUsages { get; set; } = new List<string>();
+    public IEnumerable<string>? KeyUsages { get; set; }
 
     [JsonPropertyName("extendedKeyUsages")]
     public IEnumerable<string>? ExtendedKeyUsages { get; set; }

@@ -33,10 +33,10 @@ public record EmailValidateResponse : IJsonOnDeserialized
     public required EmailValidateResponseDomain Domain { get; set; }
 
     [JsonPropertyName("account")]
-    public required EmailValidateResponseAccount Account { get; set; }
+    public EmailValidateResponseAccount? Account { get; set; }
 
     [JsonPropertyName("dns")]
-    public required EmailValidateResponseDns Dns { get; set; }
+    public EmailValidateResponseDns? Dns { get; set; }
 
     [JsonPropertyName("ip")]
     public string? Ip { get; set; }
