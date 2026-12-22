@@ -15,34 +15,34 @@ public record AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem : IJsonOnDese
     public required string AutNum { get; set; }
 
     [JsonPropertyName("as_handle")]
-    public required string AsHandle { get; set; }
+    public string? AsHandle { get; set; }
 
     [JsonPropertyName("as_name")]
-    public required string AsName { get; set; }
+    public string? AsName { get; set; }
 
     [JsonPropertyName("tech_contacts")]
     public IEnumerable<string> TechContacts { get; set; } = new List<string>();
 
     [JsonPropertyName("abuse_contacts")]
-    public IEnumerable<string> AbuseContacts { get; set; } = new List<string>();
+    public IEnumerable<string>? AbuseContacts { get; set; }
 
     [JsonPropertyName("date_created")]
-    public required DateOnly DateCreated { get; set; }
+    public DateOnly? DateCreated { get; set; }
 
     [JsonPropertyName("date_updated")]
-    public required DateOnly DateUpdated { get; set; }
+    public DateOnly? DateUpdated { get; set; }
 
     [JsonPropertyName("source")]
     public required string Source { get; set; }
 
     [JsonPropertyName("description")]
-    public string? Description { get; set; }
+    public IEnumerable<string>? Description { get; set; }
 
     [JsonPropertyName("country")]
     public string? Country { get; set; }
 
     [JsonPropertyName("status")]
-    public IEnumerable<string>? Status { get; set; }
+    public string? Status { get; set; }
 
     [JsonPropertyName("member_of")]
     public IEnumerable<string>? MemberOf { get; set; }

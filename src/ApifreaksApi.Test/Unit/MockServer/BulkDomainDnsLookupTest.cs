@@ -151,7 +151,6 @@ public class BulkDomainDnsLookupTest : BaseMockServerTest
                   "domainName": "domainName",
                   "domainRegistered": true,
                   "ipAddress": "ipAddress",
-                  "dnsTypes": {},
                   "dnsRecords": [
                     {
                       "name": "name",

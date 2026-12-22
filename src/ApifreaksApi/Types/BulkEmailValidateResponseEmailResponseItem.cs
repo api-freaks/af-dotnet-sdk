@@ -33,10 +33,10 @@ public record BulkEmailValidateResponseEmailResponseItem : IJsonOnDeserialized
     public required BulkEmailValidateResponseEmailResponseItemDomain Domain { get; set; }
 
     [JsonPropertyName("account")]
-    public required BulkEmailValidateResponseEmailResponseItemAccount Account { get; set; }
+    public BulkEmailValidateResponseEmailResponseItemAccount? Account { get; set; }
 
     [JsonPropertyName("dns")]
-    public required BulkEmailValidateResponseEmailResponseItemDns Dns { get; set; }
+    public BulkEmailValidateResponseEmailResponseItemDns? Dns { get; set; }
 
     [JsonPropertyName("ip")]
     public string? Ip { get; set; }

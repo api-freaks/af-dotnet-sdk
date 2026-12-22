@@ -37,7 +37,7 @@ public record DomainDnsLookupResponse : IJsonOnDeserialized
     public bool? DomainRegistered { get; set; }
 
     [JsonPropertyName("dnsTypes")]
-    public required DomainDnsLookupResponseDnsTypes DnsTypes { get; set; }
+    public DomainDnsLookupResponseDnsTypes? DnsTypes { get; set; }
 
     /// <summary>
     /// List of DNS records, each based on its type.

@@ -42,7 +42,7 @@ public record IbanValidateResponseBankData : IJsonOnDeserialized
     /// Country name extracted from IBAN.
     /// </summary>
     [JsonPropertyName("country")]
-    public required string Country { get; set; }
+    public string? Country { get; set; }
 
     /// <summary>
     /// Alpha-2 standard country code extracted from IBAN.
@@ -72,7 +72,7 @@ public record IbanValidateResponseBankData : IJsonOnDeserialized
     /// Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)
     /// </summary>
     [JsonPropertyName("sepa")]
-    public required bool Sepa { get; set; }
+    public bool? Sepa { get; set; }
 
     /// <summary>
     /// Name of the branch or office. Null when not resolvable.

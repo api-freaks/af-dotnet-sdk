@@ -43,7 +43,7 @@ public record BulkDomainDnsLookupResponseBulkDnsInfoItem : IJsonOnDeserialized
     public string? IpAddress { get; set; }
 
     [JsonPropertyName("dnsTypes")]
-    public required BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes DnsTypes { get; set; }
+    public BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes? DnsTypes { get; set; }
 
     /// <summary>
     /// List of DNS records, each based on its type.

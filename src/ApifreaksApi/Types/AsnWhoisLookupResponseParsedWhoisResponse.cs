@@ -22,15 +22,14 @@ public record AsnWhoisLookupResponseParsedWhoisResponse : IJsonOnDeserialized
         new List<AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem>();
 
     [JsonPropertyName("organization")]
-    public required AsnWhoisLookupResponseParsedWhoisResponseOrganization Organization { get; set; }
+    public AsnWhoisLookupResponseParsedWhoisResponseOrganization? Organization { get; set; }
 
     [JsonPropertyName("technical_contacts")]
     public IEnumerable<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem> TechnicalContacts { get; set; } =
         new List<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem>();
 
     [JsonPropertyName("abuse_contacts")]
-    public IEnumerable<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> AbuseContacts { get; set; } =
-        new List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>();
+    public IEnumerable<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>? AbuseContacts { get; set; }
 
     /// <summary>
     /// Timestamp when the WHOIS query was executed, in `YYYY-MM-DD HH:mm:ss` format — not ISO 8601 (no `T` separator, no milliseconds, no `Z`).

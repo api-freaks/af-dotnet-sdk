@@ -15,13 +15,13 @@ public record EmailValidateResponseDomain : IJsonOnDeserialized
     public required string Name { get; set; }
 
     [JsonPropertyName("disposable")]
-    public required bool Disposable { get; set; }
+    public bool? Disposable { get; set; }
 
     [JsonPropertyName("spam")]
-    public required bool Spam { get; set; }
+    public bool? Spam { get; set; }
 
     [JsonPropertyName("free")]
-    public required bool Free { get; set; }
+    public bool? Free { get; set; }
 
     [JsonPropertyName("catchAll")]
     public bool? CatchAll { get; set; }

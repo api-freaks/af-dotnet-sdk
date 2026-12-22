@@ -277,13 +277,7 @@ public class DomainSslChainLookupTest : BaseMockServerTest
                     "keyAlgorithm": "keyAlgorithm",
                     "pemRaw": "pemRaw"
                   },
-                  "extensions": {
-                    "authorityKeyIdentifier": "authorityKeyIdentifier",
-                    "subjectKeyIdentifier": "subjectKeyIdentifier",
-                    "keyUsages": [
-                      "keyUsages"
-                    ]
-                  },
+                  "extensions": {},
                   "pemRaw": "pemRaw"
                 }
               ],
