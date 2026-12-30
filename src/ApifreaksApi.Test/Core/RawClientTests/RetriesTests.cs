@@ -663,9 +663,12 @@ public class RetriesTests
             Path = "/test",
         };
 
-        Assert.ThrowsAsync<TaskCanceledException>(async () =>
-            await rawClient.SendRequestAsync(request)
+        // Patched (fix_csharp_transport_errors.py, CS-TRANSPORT): a timeout is now reported as
+        // ApifreaksApiException, with the framework's TaskCanceledException as InnerException.
+        var timeoutException = Assert.ThrowsAsync<global::ApifreaksApi.ApifreaksApiException>(
+            async () => await rawClient.SendRequestAsync(request)
         );
+        Assert.That(timeoutException!.InnerException, Is.InstanceOf<TaskCanceledException>());
     }
 
     [TearDown]
