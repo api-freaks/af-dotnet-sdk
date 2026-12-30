@@ -4397,6 +4397,62 @@ await client.BulkScreenshotCaptureAsync(
 </dl>
 </details>
 
+<details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">OcrPredictAsync</a>(OcrPredictRequest { ... }) -> WithRawResponseTask&lt;OcrPredictResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OcrPredictAsync(
+    new OcrPredictRequest { ApiKey = "apiKey", Model = OcrPredictRequestModel.OcrV1 }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `OcrPredictRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">CurrencyLatestRatesAsync</a>(CurrencyLatestRatesRequest { ... }) -> WithRawResponseTask&lt;CurrencyLatestRatesResponse&gt;</code></summary>
 <dl>
 <dd>

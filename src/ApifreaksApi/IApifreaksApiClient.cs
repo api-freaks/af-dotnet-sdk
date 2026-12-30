@@ -710,6 +710,15 @@ public partial interface IApifreaksApiClient
     );
 
     /// <summary>
+    /// Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+    /// </summary>
+    WithRawResponseTask<OcrPredictResponse> OcrPredictAsync(
+        OcrPredictRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Get live forex rates for all world currencies with customizable update frequency
     /// </summary>
     WithRawResponseTask<CurrencyLatestRatesResponse> CurrencyLatestRatesAsync(
