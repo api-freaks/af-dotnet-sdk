@@ -32,7 +32,7 @@ Or add it directly to your `.csproj`:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="ApifreaksApi" Version="2.0.2" />
+  <PackageReference Include="ApifreaksApi" Version="2.1.0" />
 </ItemGroup>
 ```
 

@@ -201,6 +201,24 @@ public partial interface IApifreaksApiClient
     );
 
     /// <summary>
+    /// Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+    /// </summary>
+    WithRawResponseTask<EmailValidateV2Response> EmailValidateV2Async(
+        EmailValidateV2Request request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+    /// </summary>
+    WithRawResponseTask<BulkEmailValidateV2Response> BulkEmailValidateV2Async(
+        BulkEmailValidateV2Request request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Validates a single phone number and returns detailed metadata including carrier, line type, geolocation, time zones, and standardized formats.
     /// </summary>
     WithRawResponseTask<PhoneValidateResponse> PhoneValidateAsync(
@@ -354,6 +372,38 @@ public partial interface IApifreaksApiClient
     /// </summary>
     WithRawResponseTask<BulkDomainWhoisLookupV2Response> BulkDomainWhoisLookupV2Async(
         BulkDomainWhoisLookupV2Request request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+    /// </summary>
+    WithRawResponseTask<DomainAvailabilityCheckV2Response> DomainAvailabilityCheckV2Async(
+        DomainAvailabilityCheckV2Request request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+    /// </summary>
+    WithRawResponseTask<BulkDomainAvailabilityCheckV2Response> BulkDomainAvailabilityCheckV2Async(
+        BulkDomainAvailabilityCheckV2Request request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+    /// </summary>
+    WithRawResponseTask<
+        OneOf<
+            DomainAvailabilitySuggestionsV2ResponseAvailability,
+            DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+        >
+    > DomainAvailabilitySuggestionsV2Async(
+        DomainAvailabilitySuggestionsV2Request request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

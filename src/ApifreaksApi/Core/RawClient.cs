@@ -32,7 +32,7 @@ internal partial class RawClient(ClientOptions clientOptions)
     {
         var httpRequest = await CreateHttpRequestAsync(request).ConfigureAwait(false);
         // Send the request.
-        return await SendWithRetriesAsync(httpRequest, request.Options, cancellationToken)
+        return await SendTranslatingTransportErrorsAsync(httpRequest, request.Options, cancellationToken)
             .ConfigureAwait(false);
     }
 
@@ -43,8 +43,45 @@ internal partial class RawClient(ClientOptions clientOptions)
     )
     {
         // Send the request.
-        return await SendWithRetriesAsync(request, options, cancellationToken)
+        return await SendTranslatingTransportErrorsAsync(request, options, cancellationToken)
             .ConfigureAwait(false);
+    }
+
+    // Patched (fix_csharp_transport_errors.py, CS-TRANSPORT): transport failures used to escape as
+    // HttpRequestException / TaskCanceledException / InvalidOperationException. They are now
+    // ApifreaksApiException, with the original as InnerException. A cancellation requested through
+    // the caller's own token is deliberately left as OperationCanceledException.
+    private async global::System.Threading.Tasks.Task<global::ApifreaksApi.Core.ApiResponse> SendTranslatingTransportErrorsAsync(
+        HttpRequestMessage request,
+        IRequestOptions? options,
+        CancellationToken cancellationToken
+    )
+    {
+        try
+        {
+            return await SendWithRetriesAsync(request, options, cancellationToken)
+                .ConfigureAwait(false);
+        }
+        catch (OperationCanceledException e) when (!cancellationToken.IsCancellationRequested)
+        {
+            var timeout = options?.Timeout ?? Options.Timeout;
+            throw new global::ApifreaksApi.ApifreaksApiException(
+                $"The request timed out after {timeout.TotalSeconds} seconds.",
+                e
+            );
+        }
+        catch (HttpRequestException e)
+        {
+            throw new global::ApifreaksApi.ApifreaksApiException($"Network error: {e.Message}", e);
+        }
+        catch (InvalidOperationException e)
+            when (request.RequestUri is null || !request.RequestUri.IsAbsoluteUri)
+        {
+            throw new global::ApifreaksApi.ApifreaksApiException(
+                "Invalid request URL: BaseUrl must be an absolute http:// or https:// URL.",
+                e
+            );
+        }
     }
 
     private static async global::System.Threading.Tasks.Task<HttpRequestMessage> CloneRequestAsync(
