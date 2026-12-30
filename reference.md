@@ -1249,6 +1249,125 @@ await client.BulkDisposableEmailCheckV2Async(
 </dl>
 </details>
 
+<details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">EmailValidateV2Async</a>(EmailValidateV2Request { ... }) -> WithRawResponseTask&lt;EmailValidateV2Response&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.EmailValidateV2Async(
+    new EmailValidateV2Request { ApiKey = "apiKey", Email = "email" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `EmailValidateV2Request` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">BulkEmailValidateV2Async</a>(BulkEmailValidateV2Request { ... }) -> WithRawResponseTask&lt;BulkEmailValidateV2Response&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BulkEmailValidateV2Async(
+    new BulkEmailValidateV2Request
+    {
+        ApiKey = "apiKey",
+        EmailData = new List<BulkEmailValidateV2RequestEmailDataItem>()
+        {
+            new BulkEmailValidateV2RequestEmailDataItem { Email = "email" },
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `BulkEmailValidateV2Request` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">PhoneValidateAsync</a>(PhoneValidateRequest { ... }) -> WithRawResponseTask&lt;PhoneValidateResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -2149,6 +2268,178 @@ await client.BulkDomainWhoisLookupV2Async(
 <dd>
 
 **request:** `BulkDomainWhoisLookupV2Request` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">DomainAvailabilityCheckV2Async</a>(DomainAvailabilityCheckV2Request { ... }) -> WithRawResponseTask&lt;DomainAvailabilityCheckV2Response&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.DomainAvailabilityCheckV2Async(
+    new DomainAvailabilityCheckV2Request { ApiKey = "apiKey", Domain = "domain" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `DomainAvailabilityCheckV2Request` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">BulkDomainAvailabilityCheckV2Async</a>(BulkDomainAvailabilityCheckV2Request { ... }) -> WithRawResponseTask&lt;BulkDomainAvailabilityCheckV2Response&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BulkDomainAvailabilityCheckV2Async(
+    new BulkDomainAvailabilityCheckV2Request
+    {
+        ApiKey = "apiKey",
+        DomainNames = new List<string>() { "domainNames" },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `BulkDomainAvailabilityCheckV2Request` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">DomainAvailabilitySuggestionsV2Async</a>(DomainAvailabilitySuggestionsV2Request { ... }) -> WithRawResponseTask&lt;OneOf&lt;DomainAvailabilitySuggestionsV2ResponseAvailability, DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse&gt;&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.DomainAvailabilitySuggestionsV2Async(
+    new DomainAvailabilitySuggestionsV2Request { ApiKey = "apiKey", Domain = "domain" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `DomainAvailabilitySuggestionsV2Request` 
     
 </dd>
 </dl>
@@ -4095,6 +4386,62 @@ await client.BulkScreenshotCaptureAsync(
 <dd>
 
 **request:** `BulkScreenshotCaptureRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.<a href="/src/ApifreaksApi/ApifreaksApiClient.cs">OcrPredictAsync</a>(OcrPredictRequest { ... }) -> WithRawResponseTask&lt;OcrPredictResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OcrPredictAsync(
+    new OcrPredictRequest { ApiKey = "apiKey", Model = OcrPredictRequestModel.OcrV1 }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `OcrPredictRequest` 
     
 </dd>
 </dl>
